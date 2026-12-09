@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RetroPlay | Arcade Gaming</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080018;
+            color: white;
+            font-family: 'VT323', monospace;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #100522;
+            border-bottom: 2px solid #00f7ff;
+        }
+
+        .logo {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 20px;
+            color: #00f7ff;
+            text-shadow: 0 0 12px #00f7ff;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            margin-left: 25px;
+        }
+
+        .navbar a:hover {
+            color: #ffe600;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 440px;
+            padding: 90px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle, #172e64, #100522 70%);
+        }
+
+        .hero h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(25px, 5vw, 48px);
+            color: #00f7ff;
+            text-shadow: 0 0 18px #00f7ff;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero p {
+            font-size: 30px;
+            color: #e3d9ff;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            padding: 15px 30px;
+            background: #ffe600;
+            color: #080018;
+            border: none;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 0 18px #ffe600;
+            text-decoration: none;
+        }
+
+        .hero-btn:hover {
+            background: #00f7ff;
+            box-shadow: 0 0 20px #00f7ff;
+        }
+
+        /* GAMES SECTION */
+
+        .games-section {
+            padding: 75px 7%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 23px;
+            color: #ffe600;
+            margin-bottom: 45px;
+            line-height: 1.7;
+        }
+
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .game-card {
+            background: linear-gradient(145deg, #07324f, #111032);
+            border: 2px solid #00f7ff;
+            border-radius: 15px;
+            padding: 35px 22px;
+            box-shadow: 0 0 18px rgba(0, 247, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px #00f7ff;
+        }
+
+        .game-icon {
+            font-size: 65px;
+            margin-bottom: 22px;
+        }
+
+        .game-card h3 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 17px;
+            color: #00f7ff;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .game-card p {
+            font-size: 25px;
+            color: #e4ddff;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .game-info {
+            color: #ffe600 !important;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 11px !important;
+        }
+
+        .play-btn {
+            background: #ffe600;
+            color: #080018;
+            border: none;
+            padding: 17px 25px;
+            margin-top: 15px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 11px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ffe600;
+            transition: 0.2s;
+        }
+
+        .play-btn:hover {
+            background: #00f7ff;
+            box-shadow: 0 0 18px #00f7ff;
+            transform: scale(1.05);
+        }
+
+        /* GAME SCREEN */
+
+        #gameScreen {
+            display: none;
+            min-height: 100vh;
+            padding: 25px 15px 45px;
+            text-align: center;
+            background:
+                radial-gradient(circle at top, #102a50, #080018 75%);
+        }
+
+        .game-topbar {
+            max-width: 1000px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        #gameTitle {
+            font-family: 'Press Start 2P', cursive;
+            color: #00f7ff;
+            font-size: clamp(15px, 3vw, 24px);
+            line-height: 1.6;
+        }
+
+        .top-button {
+            padding: 12px 15px;
+            background: transparent;
+            border: 1px solid #ffe600;
+            color: #ffe600;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .top-button:hover {
+            background: #ffe600;
+            color: #080018;
+        }
+
+        .game-stats {
+            max-width: 800px;
+            margin: 15px auto;
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 15px;
+            background: #101b3d;
+            border: 1px solid #00f7ff;
+            border-radius: 8px;
+        }
+
+        .stat {
+            font-size: 23px;
+            color: #ffffff;
+        }
+
+        .stat span {
+            color: #ffe600;
+        }
+
+        .canvas-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            border: 3px solid #00f7ff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 22px rgba(0, 247, 255, 0.35);
+        }
+
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #05051d;
+        }
+
+        #instructions {
+            color: #ffffff;
+            font-size: 25px;
+            margin: 20px auto;
+            line-height: 1.5;
+        }
+
+        #restartButton {
+            padding: 15px 25px;
+            margin: 10px;
+            background: #ffe600;
+            color: #080018;
+            border: none;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 11px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ffe600;
+        }
+
+        #restartButton:hover {
+            background: #00f7ff;
+            box-shadow: 0 0 18px #00f7ff;
+        }
+
+        /* MOBILE CONTROLS */
+
+        .mobile-controls {
+            display: none;
+            width: 210px;
+            margin: 25px auto;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            user-select: none;
+        }
+
+        .touch-btn {
+            height: 55px;
+            border: 2px solid #00f7ff;
+            border-radius: 10px;
+            background: #101b3d;
+            color: #00f7ff;
+            font-size: 28px;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        .touch-btn:active {
+            background: #00f7ff;
+            color: #080018;
+        }
+
+        .empty-control {
+            visibility: hidden;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            background: #100522;
+            border-top: 2px solid #00f7ff;
+            color: #d8d0ef;
+            font-size: 22px;
+        }
+
+        footer span {
+            color: #00f7ff;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 18px 5%;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .navbar a {
+                font-size: 20px;
+                margin: 0 10px;
+            }
+
+            .hero {
+                padding: 65px 15px;
+            }
+
+            .hero p {
+                font-size: 23px;
+            }
+
+            .games-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 17px;
+            }
+
+            .game-card h3 {
+                font-size: 14px;
+            }
+
+            .game-stats {
+                padding: 10px 5px;
+            }
+
+            .stat {
+                font-size: 19px;
+            }
+
+            .mobile-controls {
+                display: grid;
+            }
+
+            #instructions {
+                font-size: 21px;
+            }
+
+            .game-topbar {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <div class="logo">RETROPLAY</div>
+
+        <div>
+            <a href="#home">HOME</a>
+            <a href="#games">GAMES</a>
+        </div>
+    </nav>
+
+    <!-- HOME HERO -->
+
+    <section class="hero" id="home">
+
+        <h1>WELCOME TO RETROPLAY</h1>
+
+        <p>Your next arcade adventure starts here!</p>
+
+        <a href="#games" class="hero-btn">
+            EXPLORE GAMES
+        </a>
+
+    </section>
+
+    <!-- GAMES SECTION -->
+
+    <section class="games-section" id="games">
+
+        <h2 class="section-title">CHOOSE YOUR GAME</h2>
+
+        <div class="games-container">
+
+            <!-- GAME 1: PIXEL ADVENTURE -->
+
+            <div class="game-card">
+
+                <div class="game-icon">🎮</div>
+
+                <h3>PIXEL ADVENTURE</h3>
+
+                <p class="game-info">GAME 01 | 10 LEVELS</p>
+
+                <p>
+                    Jump across platforms, collect coins,
+                    defeat monsters and face the final boss!
+                </p>
+
+                <button class="play-btn" data-game="pixel">
+                    ▶ PLAY NOW
+                </button>
+
+            </div>
+
+            <!-- GAME 2: SNAKE EATS -->
+
+            <div class="game-card">
+
+                <div class="game-icon">🐍</div>
+
+                <h3>SNAKE EATS</h3>
+
+                <p class="game-info">GAME 02 | 10 LEVELS</p>
+
+                <p>
+                    Eat food, grow your snake, avoid obstacles
+                    and complete all ten levels!
+                </p>
+
+                <button class="play-btn" data-game="snake">
+                    ▶ PLAY NOW
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GAME SCREEN -->
+
+    <section id="gameScreen">
+
+        <div class="game-topbar">
+
+            <button class="top-button" id="backButton">
+                ← BACK
+            </button>
+
+            <h2 id="gameTitle">RETROPLAY</h2>
+
+            <button class="top-button" id="restartButton">
+                ↻ RESTART
+            </button>
+
+        </div>
+
+        <!-- GAME INFORMATION -->
+
+        <div class="game-stats">
+
+            <div class="stat">
+                SCORE: <span id="score">0</span>
+            </div>
+
+            <div class="stat">
+                LEVEL:
+                <span id="level">1</span>/<span id="maxLevel">10</span>
+            </div>
+
+            <div class="stat">
+                LIVES: <span id="lives">3</span>
+            </div>
+
+        </div>
+
+        <!-- GAME CANVAS -->
+
+        <div class="canvas-container">
+
+            <canvas
+                id="gameCanvas"
+                width="800"
+                height="450">
+            </canvas>
+
+        </div>
+
+        <p id="instructions">
+            USE YOUR KEYBOARD TO PLAY
+        </p>
+
+        <!-- MOBILE CONTROLS -->
+
+        <div class="mobile-controls">
+
+            <button class="touch-btn empty-control"> </button>
+
+            <button class="touch-btn" data-control="up">▲</button>
+
+            <button class="touch-btn empty-control"> </button>
+
+            <button class="touch-btn" data-control="left">◀</button>
+
+            <button class="touch-btn" data-control="down">▼</button>
+
+            <button class="touch-btn" data-control="right">▶</button>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Designed & Developed by
+            <span>KSHIPRA KSHITIJ JOSHI</span>
+        </p>
+
+        <p>© 2026 RETROPLAY | ALL RIGHTS RESERVED</p>
+
+    </footer>
+
+    <!-- GAME JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
