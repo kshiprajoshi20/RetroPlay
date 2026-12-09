@@ -1,6 +1,8 @@
-# 🎮 RetroPlay – Retro Arcade Gaming
+# 🎮 RetroPlay – Dual Mode Arcade Gaming
 
-A browser-based retro gaming website inspired by classic arcade games. RetroPlay brings simple, nostalgic gaming experiences together with a modern and responsive interface.
+RetroPlay is a browser-based retro gaming platform that combines classic arcade experiences with hardware interaction. It allows users to enjoy games through both software-based controls and a physical hardware controller.
+
+The project explores the integration of web technologies and embedded systems to create an interactive gaming experience.
 
 ## 🌐 Live Website
 
@@ -9,48 +11,83 @@ A browser-based retro gaming website inspired by classic arcade games. RetroPlay
 ## 🕹️ Games Included
 
 ### 1. Pixel Adventure
-- A Mario-style platform adventure.
-- Includes 10 challenging levels.
+- Mario-style platform adventure.
+- 10 challenging levels.
 - Collect coins and avoid enemies.
-- Fight the final boss in Level 10.
+- Monsters move towards the player.
+- Final boss challenge in Level 10.
 
 ### 2. Snake Eats
-- A classic snake game with a retro design.
-- Includes 10 progressive difficulty levels.
-- Eat food to grow your snake.
-- Speed increases as you progress.
-- Avoid obstacles in later levels.
+- Classic snake game with a retro design.
+- 10 progressive difficulty levels.
+- Eat food to grow the snake.
+- Increasing speed and obstacles in later levels.
 
-## ✨ Features
+## 🎮 Two Ways to Play
 
-- Retro arcade-inspired user interface.
-- Two playable games.
+### 1. Software Mode
+Play directly through a web browser without additional hardware.
+
 - Keyboard controls for desktop.
-- Touch controls for mobile devices.
-- Background chiptune music and game sound effects.
+- On-screen touch controls for mobile.
+- Background music and sound effects.
 - Score and level tracking.
-- Responsive design for different screen sizes.
+
+### 2. Hardware Mode
+Play using a physical joystick connected to an Arduino UNO R4 Minima.
+
+- Arduino reads joystick movements.
+- Joystick inputs are sent to the computer through serial communication.
+- The website receives inputs using the Web Serial API.
+- Physical joystick movements control the games.
+
+## 🔌 Hardware Components
+
+- Arduino UNO R4 Minima
+- Analog joystick module
+- Jumper wires
+- USB-C cable
+
+### Joystick Connections
+
+| Joystick Pin | Arduino UNO R4 Minima |
+|---|---|
+| GND | GND |
+| +5V / VCC | 5V |
+| VRx | A0 |
+| VRy | A1 |
+| SW | D2 |
 
 ## 🛠️ Technologies Used
 
+**Software:**
 - HTML5
 - CSS3
 - JavaScript
 - HTML Canvas
 - Web Audio API
+- Web Serial API
 
-## 🎮 How to Play
+**Hardware:**
+- Arduino UNO R4 Minima
+- Analog joystick module
+- Arduino C++
 
-1. Open the live website.
-2. Select Pixel Adventure or Snake Eats.
-3. Use the keyboard or on-screen mobile controls.
-4. Complete levels and try to achieve a high score.
+## ✨ Key Features
+
+- Dual-mode gaming: Software and Hardware.
+- Two retro-inspired arcade games.
+- Responsive interface for desktop and mobile.
+- Keyboard, touch and physical joystick controls.
+- Chiptune background music and sound effects.
+- Multiple levels and increasing difficulty.
 
 ## 🚀 Future Improvements
 
-- Arduino joystick integration.
-- More arcade games and challenges.
-- Additional gameplay features.
+- Complete hardware-software integration.
+- Improved joystick responsiveness.
+- Additional arcade games.
+- More levels and gaming challenges.
 
 ## 👩‍💻 Developer
 
@@ -58,4 +95,4 @@ A browser-based retro gaming website inspired by classic arcade games. RetroPlay
 
 ---
 
-*Built as a personal project to explore web development, JavaScript game logic, and interactive gaming experiences.*
+*RetroPlay is a personal project exploring browser-based game development and hardware-software integration using Arduino.*
