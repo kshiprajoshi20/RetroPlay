@@ -22,6 +22,102 @@ let gameOver = false;
 let animationId = null;
 let lastTime = 0;
 let jumpWasPressed = false;
+// =====================================
+// JOYSTICK SUPPORT
+// =====================================
+
+let serialPort = null;
+
+async function connectArduino() {
+
+    try {
+
+        serialPort = await navigator.serial.requestPort();
+
+        await serialPort.open({
+            baudRate: 9600
+        });
+
+        document.getElementById("connectJoystick").textContent =
+            "✅ CONNECTED";
+
+        const decoder = new TextDecoderStream();
+
+        serialPort.readable.pipeTo(decoder.writable);
+
+        const reader =
+            decoder.readable.getReader();
+
+        while (true) {
+
+            const { value, done } =
+                await reader.read();
+
+            if (done) break;
+
+            const command =
+                value.trim();
+
+            if (command === "LEFT") {
+
+                keys.left = true;
+                keys.right = false;
+
+                if (currentGame === "snake") {
+                    setSnakeDirection("left");
+                }
+
+            }
+
+            else if (command === "RIGHT") {
+
+                keys.right = true;
+                keys.left = false;
+
+                if (currentGame === "snake") {
+                    setSnakeDirection("right");
+                }
+
+            }
+
+            else if (command === "UP") {
+
+                keys.up = true;
+
+                if (currentGame === "snake") {
+                    setSnakeDirection("up");
+                }
+
+            }
+
+            else if (command === "DOWN") {
+
+                if (currentGame === "snake") {
+                    setSnakeDirection("down");
+                }
+
+            }
+
+            else if (command === "CENTER") {
+
+                keys.left = false;
+                keys.right = false;
+                keys.up = false;
+
+            }
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
 
 // =====================================
 // ORIGINAL RETRO MUSIC SYSTEM
@@ -349,6 +445,12 @@ document.getElementById("backButton").addEventListener("click", () => {
 });
 
 document.getElementById("restartButton").addEventListener("click", startGame);
+document
+.getElementById("connectJoystick")
+.addEventListener(
+    "click",
+    connectArduino
+);
 
 function stopGame() {
     cancelAnimationFrame(animationId);
